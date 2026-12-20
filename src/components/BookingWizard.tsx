@@ -146,7 +146,7 @@ export default function BookingWizard() {
   return (
     <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
       {/* شريط الخطوات */}
-      <ol className="grid grid-cols-3 border-b border-slate-200 bg-slate-50 text-center text-sm font-bold md:text-base dark:border-slate-700 dark:bg-slate-800">
+      <ol className="grid grid-cols-3 border-b border-slate-200 bg-slate-50 text-center text-xs font-bold sm:text-sm md:text-base dark:border-slate-700 dark:bg-slate-800">
         {STEPS.map((label, i) => {
           const n = i + 1;
           const active = step === n;
@@ -155,12 +155,12 @@ export default function BookingWizard() {
             <li
               key={label}
               aria-current={active ? "step" : undefined}
-              className={`flex items-center justify-center gap-2 px-2 py-4 ${
+              className={`flex min-w-0 items-center justify-center gap-1 px-1 py-3 sm:gap-2 sm:px-2 sm:py-4 ${
                 active ? "text-teal-800 dark:text-teal-300" : done ? "text-teal-700 dark:text-teal-400" : "text-slate-500 dark:text-slate-400"
               }`}
             >
               <span
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm sm:h-8 sm:w-8 ${
                   active || done ? "bg-teal-700 text-white" : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"
                 }`}
               >
@@ -172,7 +172,7 @@ export default function BookingWizard() {
         })}
       </ol>
 
-      <div className="p-6 md:p-8">
+      <div className="p-4 sm:p-6 md:p-8">
         {error && (
           <p role="alert" className="mb-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
             {error}
@@ -291,7 +291,7 @@ export default function BookingWizard() {
               <>
                 <div>
                   <h3 className="mb-3 font-bold text-teal-800 dark:text-teal-300">اليوم</h3>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                     {days.map((d) => {
                       const dt = parseDate(d.date);
                       const selected = d.date === date;
@@ -306,7 +306,7 @@ export default function BookingWizard() {
                             setTime("");
                             setError("");
                           }}
-                          className={`flex min-h-20 w-24 flex-col items-center justify-center rounded-2xl border-2 px-2 py-2 ${
+                          className={`flex min-h-20 w-full flex-col items-center justify-center rounded-2xl border-2 px-1 py-2 sm:w-24 sm:px-2 ${
                             selected
                               ? "border-teal-700 bg-teal-700 text-white"
                               : "border-slate-300 bg-white text-slate-900 hover:border-teal-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
@@ -354,21 +354,21 @@ export default function BookingWizard() {
             )}
 
             {/* ملخص الحجز */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-900 p-5 text-white">
-              <div>
+            <div className="flex flex-col gap-4 rounded-2xl bg-slate-900 p-4 text-white sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div className="min-w-0">
                 <div className="text-sm text-slate-300">حجزك</div>
-                <div className="text-lg font-bold">
+                <div className="break-words text-base font-bold sm:text-lg">
                   {date && time ? `${fmtFull.format(parseDate(date))} · ${fmtTime(time)}` : "لسه ماختارتش ميعاد"}
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => {
                     setError("");
                     setStep(1);
                   }}
-                  className="min-h-12 rounded-xl border border-slate-500 px-6 font-bold hover:bg-white/10"
+                  className="min-h-12 rounded-xl border border-slate-500 px-3 font-bold hover:bg-white/10 sm:px-6"
                 >
                   رجوع
                 </button>
@@ -376,7 +376,7 @@ export default function BookingWizard() {
                   type="button"
                   disabled={!date || !time || submitting}
                   onClick={confirm}
-                  className="min-h-12 rounded-xl bg-teal-500 px-8 font-bold text-slate-950 hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-h-12 rounded-xl bg-teal-500 px-3 font-bold text-slate-950 hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50 sm:px-8"
                 >
                   {submitting ? "جاري الحجز..." : "تأكيد الحجز"}
                 </button>
